@@ -50,6 +50,6 @@ public final class NativeGizmoListTest {
         Field pointsField=ClothTool.class.getDeclaredField("anchors");pointsField.setAccessible(true);
         check(((List<?>)pointsField.get(cloth)).getFirst().equals(moved),"Native target didn't update cloth geometry");
         check(meshField.get(cloth)!=null&&meshField.get(cloth)!=initialMesh&&((ClothMesh)meshField.get(cloth)).pinnedCount()==0,"Native movement didn't rebuild unpinned mesh");
-        System.out.println("PASS: actual Axiom 6.1.5 GizmoList add/select any old point, movement, native settings/clear and native tool action dispatch");
+        System.out.println("PASS: actual Axiom GizmoList add/select any old point, movement, native settings/clear and native tool action dispatch");
     }
 }
