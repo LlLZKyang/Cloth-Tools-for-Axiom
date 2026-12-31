@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cloth_tools_axiom",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "name": "Axiom 布料工具",
   "description": "独立布料模拟与方块化附属模组，多点轮廓建面、多排曲面及独立布料模拟。",
   "environment": "client",

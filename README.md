@@ -8,15 +8,20 @@ Axiom 附属模组，可以模拟布料。用控制线搭出布面，让它随�
 
 by b站LlLZK校长
 
-**[下载 v0.7.6 模组 JAR](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.6-MC26.3.jar)** · [下载源码 ZIP](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/archive/refs/heads/main.zip)
+
+**v0.7.7 下载** · [MC 26.1](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.1.jar) · [MC 26.2](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.2.jar) · [MC 26.3](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.3.jar) · [源码 ZIP](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-Source.zip)
+
+历史版本（仅限 MC 26.3） · **[下载 v0.7.6 模组 JAR](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.6-MC26.3.jar)**
 
 ## 安装
 
-适用环境为 Minecraft **26.3**、Java **25**、Fabric Loader **0.20.1 或更高版本**、Fabric API 和 Axiom **6.1.5**。
+v0.7.7 支持 Minecraft **26.1、26.2、26.3**、Java **25**、Fabric Loader **0.20.1 或更高版本**、Fabric API 和 Axiom **6.1.5**。
 
 1. 关闭游戏，在 Fabric 实例中安装 Fabric API 和 Axiom。本附属模组不包含这两个依赖。
-2. 下载上方的 JAR，放入该实例的 `mods` 文件夹。如果装过旧版，请移走旧版 Cloth Tools，只保留一个版本。
+2. 选择文件名中 MC 版本与游戏完全一致的 JAR，放入该实例的 `mods` 文件夹。如果装过旧版，请移走旧版 Cloth Tools，只保留一个版本。
 3. 启动游戏，进入 Axiom 编辑模式，在工具栏选择 **多点建面（布料模拟）**。
+
+26.1 和 26.2 中，羊毛和混凝土保留整块。需要平滑效果时可选圆石等有对应半砖和楼梯的材料。
 
 ## 快速上手：用四个点做一块桌布
 
@@ -89,13 +94,13 @@ by b站LlLZK校长
 
 ## 构建与验证
 
-使用 Python 3.10+、JDK 25、自己的 Axiom 6.1.5 for MC26.3 JAR：
+使用 Python 3.10+、JDK 25 和对应版本的 Axiom 6.1.5。将下面两处 26.2 一起替换为目标版本，省略 --mc 默认构建 26.3。
 
 ```
-python build.py --axiom "C:\path\to\Axiom-6.1.5-for-MC26.3.jar"
+python build.py --mc 26.2 --axiom "C:\path\to\Axiom-6.1.5-for-MC26.2.jar"
 ```
 
-已在 Mojang 官方 Minecraft 26.3 依赖、Fabric Loader 0.20.1、实际 Axiom 6.1.5/API 1.0.91 上编译并自动测试。测试覆盖原生 GizmoList 的创建、选中和位置同步、原生 ImGui 字形、鼠标行为、线编辑、三种曲面、自由落体、方块化及 1024 格以上范围。尚未在完整游戏客户端验证新模式的最终界面和操作。
+构建脚本在 dist/ 中生成单版本 JAR。测试覆盖原生 GizmoList 的创建、选中和位置同步、原生 ImGui 字形、鼠标行为、线编辑、三种曲面、自由落体、方块化及 1024 格以上范围。尚未在完整游戏客户端验证新模式的最终界面和操作。
 
 工具交互参考 [MoreScript](https://github.com/TangciSC/MoreScript)，使用 Axiom 原生工具和 GizmoList。布料图标为原创字形。
 
@@ -109,15 +114,20 @@ python build.py --axiom "C:\path\to\Axiom-6.1.5-for-MC26.3.jar"
 
 Created by LlLZK校长 on Bilibili. The in-game interface is in Chinese. This guide includes the Chinese labels so you can find each control.
 
-**[Download the v0.7.6 JAR](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.6-MC26.3.jar)** · [Download source code](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/archive/refs/heads/main.zip)
+
+**v0.7.7 Downloads** · [MC 26.1](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.1.jar) · [MC 26.2](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.2.jar) · [MC 26.3](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.3.jar) · [Source ZIP](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-Source.zip)
+
+Previous build (MC 26.3 only) · **[Download the v0.7.6 JAR](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.6-MC26.3.jar)**
 
 ### Installation
 
-Use **Minecraft 26.3**, **Java 25**, **Fabric Loader 0.20.1 or newer**, **Fabric API**, and **Axiom 6.1.5**.
+For v0.7.7 use **Minecraft 26.1, 26.2 or 26.3**, **Java 25**, **Fabric Loader 0.20.1 or newer**, **Fabric API**, and **Axiom 6.1.5**.
 
 1. Close Minecraft. Install Fabric API and Axiom separately in your Fabric instance.
-2. Put the downloaded JAR in that instance’s `mods` folder. Remove any older copies of Cloth Tools.
+2. Put only the JAR matching your exact Minecraft version in that instance’s `mods` folder. Remove any older copies of Cloth Tools.
 3. Start Minecraft, enter Axiom’s editor, and select **多点建面（布料模拟）** in the toolbar.
+
+On 26.1 and 26.2, wool and concrete stay full blocks. For smoothing, choose a material with slab and stair variants, such as cobblestone.
 
 ### Quick start
 
@@ -199,10 +209,10 @@ The preview has a budget of 150,000 cells and 1,800,000 intersection checks. If 
 
 ### Build from source
 
-Use Python 3.10+, JDK 25, and your own copy of Axiom 6.1.5 for Minecraft 26.3. From the repository root, run the following command with your local paths.
+Use Python 3.10+, JDK 25, and your own copy of Axiom 6.1.5 for the target game version. Change both occurrences of 26.2 together. Omitting --mc selects 26.3.
 
 ```sh
-python build.py --jdk "/path/to/jdk-25" --axiom "/path/to/Axiom-6.1.5-for-MC26.3.jar"
+python build.py --mc 26.2 --jdk "/path/to/jdk-25" --axiom "/path/to/Axiom-6.1.5-for-MC26.2.jar"
 ```
 
 The script downloads dependencies, compiles the add-on, runs headless tests, and writes the JAR to `dist/`. Tests cover Axiom’s native GizmoList, ImGui glyphs, input handling, surface modes, simulation, sculpting, and block conversion. In-game rendering and interaction still need client testing.

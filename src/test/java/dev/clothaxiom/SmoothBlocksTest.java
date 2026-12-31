@@ -51,12 +51,7 @@ public class SmoothBlocksTest {
              &&wall.getValue(WallBlock.WEST)==WallSide.TALL&&!wall.getValue(WallBlock.UP),"wall "+wall);
         check(palette.resolve(C,map.get(C),Set.of(C))==stone,"isolated wall");
         check(sample(new SmoothBlocks(stone,false,false,false),.2,.2)==stone,"disabled");
-        for(var color:net.minecraft.world.item.DyeColor.values()){
-            var wool=new SmoothBlocks(Blocks.WOOL.pick(color).defaultBlockState(),true,true,true);
-            check(sample(wool,.2,.2).is(Blocks.WOOL_SLAB.pick(color)),"wool "+color);
-            var concrete=new SmoothBlocks(Blocks.CONCRETE.pick(color).defaultBlockState(),true,true,true);
-            check(sample(concrete,.25,.75).is(Blocks.CONCRETE_STAIRS.pick(color)),"concrete "+color);
-        }
+        MaterialTest.run();
         var glass=Blocks.GLASS.defaultBlockState();
         check(sample(new SmoothBlocks(glass,true,true,true),.2,.2)==glass,"unsupported");
         check(Voxelizer.profiles(plane(0,0)).keySet().equals(Set.of(C)),"grid plane");

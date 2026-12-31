@@ -19,15 +19,12 @@ final class SmoothBlocks {
 
     SmoothBlocks(BlockState state,boolean slabs,boolean steps,boolean walls){
         original=state;
-        // The colored collections are keyed by dye rather than a name suffix.
-        for(var color:net.minecraft.world.item.DyeColor.values()){
-            boolean wool=state.is(Blocks.WOOL.pick(color));
-            if(wool || state.is(Blocks.CONCRETE.pick(color))){
-                slab=slabs?(wool?Blocks.WOOL_SLAB:Blocks.CONCRETE_SLAB).pick(color):null;
-                stairs=steps?(wool?Blocks.WOOL_STAIRS:Blocks.CONCRETE_STAIRS).pick(color):null;
-                wall=null;
-                return;
-            }
+        Block[] colored=Platform.coloredShapes(state);
+        if(colored!=null){
+            slab=slabs?colored[0]:null;
+            stairs=steps?colored[1]:null;
+            wall=null;
+            return;
         }
         BlockFamily family=BlockFamilies.getAllFamilies()
             .filter(f->f.getBaseBlock()==state.getBlock()).findFirst().orElse(null);

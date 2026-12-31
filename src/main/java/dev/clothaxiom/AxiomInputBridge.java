@@ -5,7 +5,6 @@ import com.moulberry.axiom.tools.ToolManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
 import com.mojang.blaze3d.platform.InputConstants;
-import org.lwjgl.sdl.SDLMouse;
 import imgui.moulberry92.ImGui;
 
 /** Version-specific, narrowly scoped Axiom editor input bridge. */
@@ -47,9 +46,8 @@ public final class AxiomInputBridge {
     static boolean physicalLeftDown(Minecraft client){
         try{
             if(client==null||client.getWindow()==null||!client.getWindow().isFocused()){rawLeftDown=false;return false;}
-            // Minecraft 26.3 migrated from GLFW to SDL; its raw mouse button IDs are 1/2/3.
             if(client.isSameThread()){
-                rawLeftDown=(SDLMouse.SDL_GetMouseState(null,null)&SDLMouse.SDL_BUTTON_LMASK)!=0;
+                rawLeftDown=Platform.leftDown(client);
                 return rawLeftDown;
             }
             if(EditorUI.isImGuiContextActive())return ImGui.isMouseDown(0)||rawLeftDown;

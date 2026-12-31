@@ -322,7 +322,7 @@ public final class ClothTool implements CustomTool {
         brushView.down=down;brushView.pressed=false;
         if(before!=sculpt.current)dirty=true;
         if(painting&&origin!=null&&client!=null&&client.levelRenderer!=null){
-            try(var scope=client.levelRenderer.collectPerFrameRenderThreadGizmos()){
+            try(var scope=Platform.frame(client)){
                 brushView.draw(sculpt.current,hit,origin,sculpt.radius);
             }
         }
@@ -470,7 +470,7 @@ public final class ClothTool implements CustomTool {
         if(context!=null&&origin!=null){
             if((!painting||brushView.blocks)&&preview!=null)preview.render(context,Vec3.ZERO,Effects.OUTLINE|Effects.BLUE);
             if(!nativeFrame&&!simulationStarted&&!pinMode&&client!=null&&client.levelRenderer!=null&&!gizmoRenderFailed){
-                // Minecraft 26.3's render-thread collector restores its previous scoped collector on close.
+                // The per-frame collector restores its previous scoped collector on close.
                 // If Axiom renders after the vanilla collection stage, these draw on the next frame.
                 int handle=-2, hoveredPoint=-1;
                 if(controlDrag!=null)handle=activeHandle;
@@ -482,7 +482,7 @@ public final class ClothTool implements CustomTool {
                         if(hover.index()==selectedControl)handle=hover.axis();
                     }
                 }
-                try(var scope=client.levelRenderer.collectPerFrameRenderThreadGizmos()){
+                try(var scope=Platform.frame(client)){
                     GizmoRenderer.submit(anchors,profileGuides(),!rowMode,selectedControl,handle,hoveredPoint,origin);
                 }catch(RuntimeException|LinkageError e){
                     gizmoRenderFailed=true;status="移动手柄渲染异常，请重新选择工具并反馈日志。";
@@ -506,7 +506,7 @@ public final class ClothTool implements CustomTool {
             if(!anchors.isEmpty()){
                 var client=Minecraft.getInstance();
                 if(client!=null&&client.levelRenderer!=null){
-                    try(var scope=client.levelRenderer.collectPerFrameRenderThreadGizmos()){
+                    try(var scope=Platform.frame(client)){
                         GizmoRenderer.guides(profileGuides(),!rowMode,rowMode?activeLine:-1);
                     }
                 }
