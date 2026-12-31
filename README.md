@@ -11,8 +11,6 @@ by b站LlLZK校长
 
 **v0.7.7 下载** · [MC 26.1](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.1.jar) · [MC 26.2](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.2.jar) · [MC 26.3](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.3.jar) · [源码 ZIP](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-Source.zip)
 
-历史版本（仅限 MC 26.3） · **[下载 v0.7.6 模组 JAR](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.6-MC26.3.jar)**
-
 ## 安装
 
 v0.7.7 支持 Minecraft **26.1、26.2、26.3**、Java **25**、Fabric Loader **0.20.1 或更高版本**、Fabric API 和 Axiom **6.1.5**。
@@ -116,8 +114,6 @@ Created by LlLZK校长 on Bilibili. The in-game interface is in Chinese. This gu
 
 
 **v0.7.7 Downloads** · [MC 26.1](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.1.jar) · [MC 26.2](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.2.jar) · [MC 26.3](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-MC26.3.jar) · [Source ZIP](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.7-Source.zip)
-
-Previous build (MC 26.3 only) · **[Download the v0.7.6 JAR](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.6-MC26.3.jar)**
 
 ### Installation
 
