@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8.7",
+  "package": "dev.clothaxiom.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "IconAtlasMixin",
+    "ToolIconMixin",
+    "ToolActionMixin",
+    "MouseButtonMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

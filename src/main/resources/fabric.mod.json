@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "cloth_tools_axiom",
+  "version": "0.7.6",
+  "name": "Axiom 布料工具",
+  "description": "独立布料模拟与方块化附属模组，多点轮廓建面、多排曲面及独立布料模拟。",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.clothaxiom.ClothAddon"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "axiom": "6.1.5",
+    "com_moulberry_axiomclientapi-unobf": "1.0.91"
+  },
+  "icon": "assets/cloth_tools_axiom/icon.png",
+  "mixins": [
+    {
+      "config": "cloth_tools_axiom.client.mixins.json",
+      "environment": "client"
+    }
+  ]
+}
