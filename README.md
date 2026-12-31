@@ -1,5 +1,9 @@
 # Cloth-Tools-for-Axiom
 
+[简体中文](#简体中文) · [English](#english)
+
+## 简体中文
+
 Axiom 附属模组，可以模拟布料。用控制线搭出布面，让它随重力和风落在建筑上，再用笔刷画出褶皱，最后生成 Minecraft 方块。
 
 by b站LlLZK校长
@@ -94,3 +98,115 @@ python build.py --axiom "C:\path\to\Axiom-6.1.5-for-MC26.3.jar"
 已在 Mojang 官方 Minecraft 26.3 依赖、Fabric Loader 0.20.1、实际 Axiom 6.1.5/API 1.0.91 上编译并自动测试。测试覆盖原生 GizmoList 的创建、选中和位置同步、原生 ImGui 字形、鼠标行为、线编辑、三种曲面、自由落体、方块化及 1024 格以上范围。尚未在完整游戏客户端验证新模式的最终界面和操作。
 
 工具交互参考 [MoreScript](https://github.com/TangciSC/MoreScript)，使用 Axiom 原生工具和 GizmoList。布料图标为原创字形。
+
+---
+
+## English
+
+[简体中文](#简体中文) · [Installation](#installation) · [Quick start](#quick-start) · [Controls](#controls) · [Build from source](#build-from-source)
+
+**Cloth Tools for Axiom** is a client-side Fabric add-on for Minecraft. Draw a surface, let it drape over a build, sculpt folds by hand, and turn the result into blocks. You can skip simulation or sculpting if you already like the shape.
+
+Created by LlLZK校长 on Bilibili. The in-game interface is in Chinese. This guide includes the Chinese labels so you can find each control.
+
+**[Download the v0.7.6 JAR](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/raw/main/downloads/Cloth-Tools-for-Axiom-0.7.6-MC26.3.jar)** · [Download source code](https://github.com/LlLZKyang/Cloth-Tools-for-Axiom/archive/refs/heads/main.zip)
+
+### Installation
+
+Use **Minecraft 26.3**, **Java 25**, **Fabric Loader 0.20.1 or newer**, **Fabric API**, and **Axiom 6.1.5**.
+
+1. Close Minecraft. Install Fabric API and Axiom separately in your Fabric instance.
+2. Put the downloaded JAR in that instance’s `mods` folder. Remove any older copies of Cloth Tools.
+3. Start Minecraft, enter Axiom’s editor, and select **多点建面（布料模拟）** in the toolbar.
+
+### Quick start
+
+Try making a tablecloth with four points.
+
+1. Above the table, press **E** at the back-left corner, then at the back-right corner. These two points form the first line.
+2. Click **添加线** (Add Line). Place the front-left point, then the front-right point. Draw both lines from left to right to avoid twisting the surface.
+3. Left-click a white point and drag its axis handles. Make the cloth a little wider than the table so the edges can hang down.
+4. Enable **方块碰撞** (Block Collision) and leave **固定外边界** (Pin Boundary) off. Click **开始布料模拟** (Start Simulation), then pause when the cloth settles.
+5. Optionally, click **布料雕刻** (Sculpt Cloth), draw folds along the edges, and click **完成雕刻** (Finish Sculpting).
+6. Select a material in Axiom, such as white wool. Check the blue outline and click **确认生成方块** (Place Blocks). Press **Ctrl+Z** once after placement to return to editing.
+
+### Controls
+
+| Input | Surface editing | Sculpting |
+| --- | --- | --- |
+| Left-click and drag | Move a control point | Paint a stroke |
+| Right-click | Add a point on a block face | Point placement disabled |
+| E | Add a point in midair | Point placement disabled |
+| Delete | Remove the selected point | Point deletion disabled |
+| Ctrl+Z | Remove the active line’s last point | Undo a stroke |
+| Enter | Place blocks | Finish sculpting and preview blocks |
+
+### Drawing surfaces
+
+In **建面模式** (Surface Mode), choose a curve type. The surface appears once at least two lines have two or more points each. You can add up to **16 lines and 64 points total**. Keep points at least half a block apart. There is no fixed maximum spacing within valid world coordinates.
+
+| Mode | How the surface follows your points |
+| --- | --- |
+| 平面 (Flat) | Connects points with straight segments. |
+| Catmull-Rom | Passes through the control points and curves smoothly between lines. |
+| Bézier | Uses interior points to shape the curve without necessarily passing through them. Lines can have different lengths and point counts. |
+
+Switching among these three modes preserves the points. **轮廓建面** (Closed Outline) combines the lines into one boundary.
+
+Select a line in **当前编辑线** (Active Line) or click one of its white points. The active guide is cyan and the others are red. Append points with right-click or **E**. Drag an arrow, plane handle, or center handle to reposition a point. **删除当前线** removes the active line. An unfinished new line leaves the existing surface visible.
+
+### Placing points in midair
+
+Use Axiom’s **Extrude Point** binding, **E** by default. The first point starts at a depth of eight blocks. Later points lie on a plane parallel to the screen through the selected point. With no selection, the tool uses the last point on the line. An empty new line inherits the previous line’s depth. If the reference point is too close or behind the camera, the tool returns to the default depth.
+
+Point placement pauses during simulation, sculpting, pin editing, and dragging.
+
+### Cloth simulation
+
+The whole sheet falls freely by default. To hang a curtain, use **编辑固定点** (Edit Pins) and right-click along the top edge to pin individual vertices before starting. **固定外边界** locks the entire outer edge instead.
+
+- Adjust gravity, stretch stiffness, and bending stiffness during simulation. Right-click and hold to grab the cloth when pin editing is off.
+- Combine X, Y, and Z wind values from −15 to 15. Positive X blows east, positive Y upward, and positive Z south. All three start at zero. With default gravity, Y = 9.8 cancels gravitational acceleration and Y = 12 pushes upward.
+- Block collision treats existing slabs, stairs, walls, fences, and panes as full cubes. Water and lava alone do not block cloth. The preview can search up to eight blocks outward for free space where cloth intersects terrain.
+- Pause to inspect the result. **恢复初始曲面** returns to the original control surface.
+
+### Sculpting folds
+
+Open **布料雕刻** on a static or simulated surface. Simulation pauses and a shaded mesh replaces the handles. Try a radius of 5 blocks, strength of 0.6, height of 2 blocks, and width of 3 blocks.
+
+| Brush | Effect |
+| --- | --- |
+| 褶皱 (Fold) | Raises a ridge with a trough on each side. |
+| 聚拢 (Pinch) | Pulls nearby vertices toward the stroke. |
+| 拖拽 (Grab) | Moves a patch parallel to the screen. |
+| 平滑 (Smooth) | Softens sharp changes by averaging nearby vertices. |
+
+Hold **Ctrl** to invert the stroke or **Shift** to smooth temporarily. Hold **F** and move horizontally to change radius, or **Shift+F** to change strength. The panel also has sliders. Boundary protection is optional. Manually pinned vertices stay fixed. Local subdivision stops at 16,000 vertices.
+
+Each drag counts as one stroke. Use **Ctrl+Z / Ctrl+Y** or the panel buttons for up to 20 undo steps and redo. **清除褶皱** (Clear Folds) can be undone. **放弃雕刻，返回原布面** discards the sculpt and its stroke history.
+
+Sculpting uses a separate mesh. Physics does not run on the sculpted folds. A brush can affect several closely spaced layers. If a fold disappears when converted to blocks, increase its height or width.
+
+### Placing blocks and undoing placement
+
+**查看方块轮廓** shows the occupied cells. After sculpting, press **Enter** once to finish and again to place. The blue outline shows cell positions. The exact shapes appear after placement.
+
+Select a full block in Axiom. **半砖** (Slabs), **楼梯** (Stairs), and **墙** (Walls) are enabled independently by default. Gentle slopes can use top or bottom slabs, steeper slopes can use oriented stairs, and near-vertical areas can use connected walls. The tool keeps the original block when a matching variant is unavailable. All 16 wool and concrete colors support matching slabs and stairs. Turn all three options off for full-block output.
+
+Placement only fills air in loaded chunks. In the same world, before starting another draft, **Ctrl+Z** removes the placed blocks and restores the editable preview. Simulated cloth returns paused with its pins intact. Use **继续布料模拟** to resume or **继续雕刻** to edit a restored sculpt. Individual stroke history does not survive placement.
+
+The preview has a budget of 150,000 cells and 1,800,000 intersection checks. If you reach the limit, keep the control points and work in smaller sections.
+
+### Build from source
+
+Use Python 3.10+, JDK 25, and your own copy of Axiom 6.1.5 for Minecraft 26.3. From the repository root, run the following command with your local paths.
+
+```sh
+python build.py --jdk "/path/to/jdk-25" --axiom "/path/to/Axiom-6.1.5-for-MC26.3.jar"
+```
+
+The script downloads dependencies, compiles the add-on, runs headless tests, and writes the JAR to `dist/`. Tests cover Axiom’s native GizmoList, ImGui glyphs, input handling, surface modes, simulation, sculpting, and block conversion. In-game rendering and interaction still need client testing.
+
+The tool uses Axiom’s native tools and GizmoList, with interaction design informed by [MoreScript](https://github.com/TangciSC/MoreScript). The cloth icon is original.
+
+[Back to top](#cloth-tools-for-axiom)
